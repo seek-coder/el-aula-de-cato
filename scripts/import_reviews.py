@@ -250,7 +250,8 @@ def main() -> int:
         return 1
 
     args.out.write_text(json.dumps(reviews, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"{len(reviews)} reseñas publicadas en {args.out}")
+    noun = "reseña publicada" if len(reviews) == 1 else "reseñas publicadas"
+    print(f"{len(reviews)} {noun} en {args.out}")
     return 0
 
 
