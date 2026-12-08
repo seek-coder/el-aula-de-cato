@@ -61,30 +61,30 @@ function setUpCurrencyToggle() {
 setUpWhatsAppLinks();
 setUpCurrencyToggle();
 
-// ---------- Topics carousel ----------
-// Advances one card to the right every few seconds and loops back to the start.
-// Pauses while the user hovers or focuses it, and stops for good once the user moves it
+// ---------- Carousels (topics and reviews) ----------
+// Each [data-carousel-root] holds a track, arrows, a counter and dots. Dots and counter
+// show the current card; arrows loop around. With autoplay (topics) it advances one card
+// every few seconds, pauses on hover/focus and stops for good once the user moves it
 // (arrows, dots or a horizontal swipe/scroll), so it never shifts a card someone is reading.
 // It never moves on its own when the visitor prefers reduced motion.
-// Dots and counter show the current card.
+// reviews.js calls setUpCarousel again each time it re-renders the reviews.
 
 const CAROUSEL_INTERVAL_MS = 4000;
 // Minimum horizontal finger travel that counts as swiping the carousel
 const CAROUSEL_SWIPE_THRESHOLD_PX = 10;
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function setUpCarousel() {
-  const carousel = document.querySelector("[data-carousel]");
-  if (!carousel) return;
+function setUpCarousel(carouselRoot, { autoplay = false } = {}) {
+  const track = carouselRoot?.querySelector("[data-carousel-track]");
+  if (!track || track.children.length === 0) return;
 
-  // Hover/focus anywhere in the section (cards, arrows, dots) pauses the autoplay
-  const pauseArea = carousel.closest("section") || carousel;
-  const track = carousel.querySelector("[data-carousel-track]");
+  // Hover/focus anywhere in the root (cards, arrows, dots) pauses the autoplay
+  const pauseArea = carouselRoot;
   const cards = [...track.children];
-  const prevButton = document.querySelector("[data-carousel-prev]");
-  const nextButton = document.querySelector("[data-carousel-next]");
-  const counter = document.querySelector("[data-carousel-counter]");
-  const dotsContainer = document.querySelector("[data-carousel-dots]");
+  const prevButton = carouselRoot.querySelector("[data-carousel-prev]");
+  const nextButton = carouselRoot.querySelector("[data-carousel-next]");
+  const counter = carouselRoot.querySelector("[data-carousel-counter]");
+  const dotsContainer = carouselRoot.querySelector("[data-carousel-dots]");
 
   const pauseReasons = new Set();
   let isVisible = false;
@@ -108,7 +108,7 @@ function setUpCarousel() {
   };
 
   const dots = cards.map((card, index) => {
-    const title = card.querySelector("h3")?.textContent ?? `Tema ${index + 1}`;
+    const title = card.dataset.carouselLabel ?? card.querySelector("h3")?.textContent ?? `${index + 1}`;
     const dot = document.createElement("button");
     dot.type = "button";
     dot.className = "carousel__dot";
@@ -154,7 +154,7 @@ function setUpCarousel() {
   });
 
   updateIndicators();
-  if (prefersReducedMotion) return;
+  if (!autoplay || prefersReducedMotion) return;
 
   const pause = (reason) => pauseReasons.add(reason);
   const resume = (reason) => pauseReasons.delete(reason);
@@ -188,7 +188,7 @@ function setUpCarousel() {
   // Only move while the carousel is on screen and the tab is visible
   new IntersectionObserver(([entry]) => {
     isVisible = entry.isIntersecting;
-  }).observe(carousel);
+  }).observe(track);
 
   startAutoplay();
 }
@@ -401,7 +401,7 @@ function setUpHoursPicker() {
 }
 
 setUpHoursPicker();
-setUpCarousel();
+setUpCarousel(document.querySelector("#temas[data-carousel-root]"), { autoplay: true });
 setUpReveal();
 setUpSmoothScroll();
 setUpMobileMenu();

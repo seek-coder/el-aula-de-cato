@@ -6,7 +6,8 @@
 const CATALOG_URL = "data/catalog.json";
 const REVIEWS_URL = "data/reviews.json";
 const SAMPLE_REVIEWS_URL = "data/reviews.sample.json";
-const PAGE_SIZE = 5;
+// Past this many reviews the dots get too long: the counter alone is clearer
+const MAX_CAROUSEL_DOTS = 10;
 const MAX_STARS = 5;
 const MAX_CHIPS = 8;
 const AVATAR_COLORS = ["#7aa2f7", "#bb9af7", "#9ece6a", "#e0af68", "#7dcfff", "#73dacb", "#ff9e64"];
@@ -23,7 +24,6 @@ const state = {
   catalog: null,
   reviews: [],
   filters: { subject: "all", level: "all", stars: null, tags: new Set(), sort: "recent" },
-  visibleCount: PAGE_SIZE,
   isSample: false,
 };
 
@@ -170,7 +170,6 @@ function renderSummary() {
         "aria-label": `${star} estrellas: ${percent}%. Filtrar`,
         onclick: () => {
           state.filters.stars = isActive ? null : star;
-          state.visibleCount = PAGE_SIZE;
           render();
         },
       }, [
@@ -223,7 +222,6 @@ function renderChips() {
       onclick: () => {
         if (isActive) state.filters.tags.delete(tag);
         else state.filters.tags.add(tag);
-        state.visibleCount = PAGE_SIZE;
         render();
       },
     }, [labelFor(state.catalog.tags, tag), el("span", { class: "chip__count", text: count })]);
@@ -236,7 +234,6 @@ function renderSelect(label, filterKey, options) {
     "data-focus-key": `select-${filterKey}`,
     onchange: (event) => {
       state.filters[filterKey] = event.target.value;
-      state.visibleCount = PAGE_SIZE;
       render();
     },
   }, options.map(({ key, label: optionLabel }) =>
@@ -261,7 +258,6 @@ function renderFilters(visibleTotal) {
           text: "Limpiar filtros",
           onclick: () => {
             state.filters = { ...state.filters, subject: "all", level: "all", stars: null, tags: new Set() };
-            state.visibleCount = PAGE_SIZE;
             render("select-subject");
           },
         })
@@ -329,21 +325,25 @@ function renderList(reviews) {
     ]);
   }
 
-  const visible = reviews.slice(0, state.visibleCount);
-  const remaining = reviews.length - visible.length;
-  return el("div", { class: "review-list" }, [
-    ...visible.map(renderReviewCard),
-    remaining > 0
-      ? el("button", {
-          type: "button",
-          class: "btn btn--ghost load-more",
-          "data-focus-key": "load-more",
-          text: `Ver más reseñas (${remaining})`,
-          onclick: () => {
-            state.visibleCount += PAGE_SIZE;
-            render();
-          },
-        })
+  // Same carousel as the topics (setUpCarousel in main.js), without autoplay: reviews are read
+  const hasControls = reviews.length > 1;
+  const cards = reviews.map((review) => {
+    const card = renderReviewCard(review);
+    card.dataset.carouselLabel = `reseña de ${review.name}`;
+    return card;
+  });
+
+  return el("div", { class: "reviews-carousel", "data-carousel-root": "" }, [
+    hasControls
+      ? el("div", { class: "carousel__controls reviews-carousel__controls" }, [
+          el("span", { class: "carousel__counter", "data-carousel-counter": "", "aria-hidden": "true" }),
+          el("button", { type: "button", class: "carousel__btn", "data-carousel-prev": "", "aria-label": "Reseña anterior", text: "‹" }),
+          el("button", { type: "button", class: "carousel__btn", "data-carousel-next": "", "aria-label": "Reseña siguiente", text: "›" }),
+        ])
+      : null,
+    el("div", { class: "carousel carousel--reviews" }, el("div", { class: "carousel__track", "data-carousel-track": "" }, cards)),
+    hasControls && reviews.length <= MAX_CAROUSEL_DOTS
+      ? el("div", { class: "carousel__dots", "data-carousel-dots": "", role: "group", "aria-label": "Elegir reseña" })
       : null,
   ]);
 }
@@ -368,6 +368,7 @@ function render(fallbackFocusKey = null) {
   // Re-rendering replaces the controls, so keep keyboard focus on the equivalent one
   const focusKey = document.activeElement?.dataset?.focusKey ?? null;
   renderContent();
+  setUpCarousel(root.querySelector("[data-carousel-root]"));
   const target = root.querySelector(`[data-focus-key="${focusKey}"]`)
     ?? (fallbackFocusKey && root.querySelector(`[data-focus-key="${fallbackFocusKey}"]`));
   if (target) target.focus();

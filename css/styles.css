@@ -445,7 +445,7 @@ ul {
   color: var(--cyan);
 }
 
-/* ---------- Topics carousel ---------- */
+/* ---------- Carousel (topics and reviews) ---------- */
 .carousel {
   position: relative;
   margin-inline: -0.5rem;
@@ -1409,10 +1409,29 @@ button.bar-row[aria-pressed="true"] {
   color: var(--cyan);
 }
 
-.review-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+/* Reviews reuse the topics carousel; cards are wider because they hold more text */
+.reviews-carousel__controls {
+  justify-content: flex-end;
+  margin-bottom: 0.25rem;
+}
+
+.carousel--reviews .review {
+  /* 1.5 cards visible so the next one peeks in */
+  flex: 0 0 calc((100% - 1rem) / 1.5);
+  scroll-snap-align: start;
+}
+
+.carousel--reviews .carousel__track::after {
+  flex-basis: calc(100% - (100% - 1rem) / 1.5 - 0.5rem);
+}
+
+/* A single review takes the full width: there is nothing to scroll to */
+.carousel--reviews .review:only-child {
+  flex-basis: 100%;
+}
+
+.carousel--reviews .carousel__track:has(> .review:only-child)::after {
+  display: none;
 }
 
 .review {
@@ -1556,11 +1575,6 @@ button.bar-row[aria-pressed="true"] {
 
 .empty-state p {
   color: var(--text-3);
-}
-
-.load-more {
-  align-self: center;
-  margin-top: 0.5rem;
 }
 
 /* ---------- FAQ ---------- */
@@ -1882,6 +1896,14 @@ button.bar-row[aria-pressed="true"] {
 
   .carousel__track::after {
     flex-basis: calc(20% - 0.5rem);
+  }
+
+  .carousel--reviews .review {
+    flex-basis: 85%;
+  }
+
+  .carousel--reviews .carousel__track::after {
+    flex-basis: calc(15% - 0.5rem);
   }
 
   .hours {
