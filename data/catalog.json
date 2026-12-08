@@ -1,0 +1,118 @@
+{
+  "reviewFormUrl": "",
+  "minReviewsForSummary": 3,
+  "subjects": [
+    {
+      "key": "python",
+      "label": "Python"
+    },
+    {
+      "key": "pseint",
+      "label": "PSeInt"
+    },
+    {
+      "key": "web",
+      "label": "HTML, CSS y JavaScript"
+    },
+    {
+      "key": "databases",
+      "label": "Bases de datos (SQLite y PostgreSQL)"
+    },
+    {
+      "key": "excel",
+      "label": "Excel"
+    },
+    {
+      "key": "word",
+      "label": "Word"
+    },
+    {
+      "key": "powerpoint",
+      "label": "PowerPoint"
+    },
+    {
+      "key": "sheets",
+      "label": "Google Sheets"
+    },
+    {
+      "key": "mayores",
+      "label": "Cómo usar una computadora desde cero"
+    }
+  ],
+  "levels": [
+    {
+      "key": "inicial",
+      "label": "Inicial"
+    },
+    {
+      "key": "intermedio",
+      "label": "Intermedio"
+    },
+    {
+      "key": "avanzado",
+      "label": "Avanzado"
+    }
+  ],
+  "subratings": [
+    {
+      "key": "clarity",
+      "label": "Claridad"
+    },
+    {
+      "key": "patience",
+      "label": "Paciencia"
+    },
+    {
+      "key": "punctuality",
+      "label": "Puntualidad"
+    },
+    {
+      "key": "materials",
+      "label": "Material"
+    },
+    {
+      "key": "progress",
+      "label": "Progreso logrado"
+    }
+  ],
+  "tags": [
+    {
+      "key": "explica-con-ejemplos",
+      "label": "Explica con ejemplos"
+    },
+    {
+      "key": "muy-paciente",
+      "label": "Muy paciente"
+    },
+    {
+      "key": "clases-dinamicas",
+      "label": "Clases dinámicas"
+    },
+    {
+      "key": "buen-material",
+      "label": "Buen material"
+    },
+    {
+      "key": "puntual",
+      "label": "Puntual"
+    },
+    {
+      "key": "resuelve-dudas",
+      "label": "Resuelve todas las dudas"
+    },
+    {
+      "key": "mucha-practica",
+      "label": "Mucha práctica"
+    },
+    {
+      "key": "se-adapta",
+      "label": "Se adapta a mi ritmo"
+    }
+  ],
+  "durations": [
+    "Menos de 1 mes",
+    "1 a 3 meses",
+    "3 a 6 meses",
+    "Más de 6 meses"
+  ]
+}

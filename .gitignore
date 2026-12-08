@@ -1,0 +1,12 @@
+# Local-only demo data: never publish sample reviews as real ones
+data/reviews.sample.json
+
+# Planning notes
+PLAN.md
+
+# Python
+__pycache__/
+*.pyc
+
+# Review form exports may contain personal data
+*.csv
