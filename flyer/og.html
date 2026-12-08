@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Link preview image (og:image), rendered at 1200x630. See README.md -->
+  <title>Vista previa · El aula de Cato</title>
+  <style>
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+}
+
+:root {
+  /* Tokyo Night, same palette as the page */
+  --bg: #1a1b26;
+  --text: #c0caf5;
+  --text-2: #a9b1d6;
+  --text-3: #9aa5ce;
+  --border: rgba(192, 202, 245, 0.12);
+  --border-strong: #414868;
+  --surface: rgba(192, 202, 245, 0.05);
+  --blue: #7aa2f7;
+  --purple: #bb9af7;
+  --orange: #ff9e64;
+  --green: #9ece6a;
+  --wa-green: #25d366;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Soft glows, like the page hero */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(4rem);
+  pointer-events: none;
+}
+
+body::before {
+  top: -12rem;
+  left: -8rem;
+  width: 32rem;
+  height: 32rem;
+  background: rgba(122, 162, 247, 0.22);
+}
+
+body::after {
+  right: -10rem;
+  bottom: -12rem;
+  width: 34rem;
+  height: 34rem;
+  background: rgba(187, 154, 247, 0.2);
+}
+
+.sprite {
+  display: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.brand__mark {
+  color: var(--blue);
+  font-family: ui-monospace, monospace;
+}
+
+.title {
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.accent {
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brace {
+  color: var(--border-strong);
+  -webkit-text-fill-color: var(--border-strong);
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  list-style: none;
+}
+
+.tiles li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--surface);
+}
+
+.tiles img,
+.tiles svg {
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.tile--icon {
+  color: #7dcfff;
+}
+
+html,
+body {
+  width: 1200px;
+  height: 630px;
+}
+
+html {
+  font-size: 20px;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  height: 100%;
+  padding: 3rem 3.5rem;
+}
+
+.card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.card .title {
+  font-size: 3rem;
+}
+
+.lead {
+  color: var(--text-2);
+  font-size: 1.35rem;
+}
+
+.card .tiles {
+  gap: 0.45rem;
+}
+
+.card .tiles li {
+  width: 2.55rem;
+  height: 2.55rem;
+  padding: 0.42rem;
+}
+
+.photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  flex-shrink: 0;
+}
+
+.photo img {
+  width: 13rem;
+  height: 13rem;
+  border: 4px solid var(--border-strong);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.photo p {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+  </style>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg">
+    <!-- Icons: Reicon (MIT) https://reicon.dev, copied from index.html -->
+    <symbol id="i-desktop" viewBox="0 0 24 24"><g fill="currentColor"> <path fill-rule="evenodd" clip-rule="evenodd" d="M16.9326 1.25H7.06739C6.11495 1.24999 5.35439 1.24999 4.74013 1.30018C4.11012 1.35165 3.56824 1.45963 3.07054 1.71322C2.27085 2.12068 1.62068 2.77085 1.21322 3.57054C0.959634 4.06824 0.85165 4.61012 0.800176 5.24013C0.749989 5.85439 0.749994 6.61494 0.75 7.56738V12.4326C0.749998 12.7937 0.749995 13.1272 0.752728 13.4356C0.750922 13.4568 0.75 13.4783 0.75 13.5C0.75 13.5271 0.751439 13.5539 0.754243 13.5803C0.759669 14.0248 0.772028 14.4154 0.800176 14.7599C0.85165 15.3899 0.959634 15.9318 1.21322 16.4295C1.62068 17.2291 2.27085 17.8793 3.07054 18.2868C3.56824 18.5404 4.11012 18.6483 4.74013 18.6998C5.35438 18.75 6.1149 18.75 7.0673 18.75H9.25V20C9.25 20.6904 8.69036 21.25 8 21.25H7.5C7.08579 21.25 6.75 21.5858 6.75 22C6.75 22.4142 7.08579 22.75 7.5 22.75H16.5C16.9142 22.75 17.25 22.4142 17.25 22C17.25 21.5858 16.9142 21.25 16.5 21.25H16C15.3096 21.25 14.75 20.6904 14.75 20V18.75H16.9326C17.885 18.75 18.6456 18.75 19.2599 18.6998C19.8899 18.6483 20.4318 18.5404 20.9295 18.2868C21.7291 17.8793 22.3793 17.2291 22.7868 16.4295C23.0404 15.9318 23.1483 15.3899 23.1998 14.7599C23.228 14.4154 23.2403 14.0248 23.2458 13.5803C23.2486 13.5539 23.25 13.5271 23.25 13.5C23.25 13.4783 23.2491 13.4568 23.2473 13.4356C23.25 13.1272 23.25 12.7937 23.25 12.4327V7.56737C23.25 6.61496 23.25 5.85438 23.1998 5.24013C23.1483 4.61012 23.0404 4.06824 22.7868 3.57054C22.3793 2.77085 21.7291 2.12068 20.9295 1.71322C20.4318 1.45963 19.8899 1.35165 19.2599 1.30018C18.6456 1.24999 17.8851 1.24999 16.9326 1.25ZM21.7499 12.75C21.75 12.6375 21.75 12.5209 21.75 12.4V7.6C21.75 6.60753 21.7494 5.90829 21.7048 5.36228C21.6609 4.82503 21.5782 4.50252 21.4503 4.25153C21.1866 3.73408 20.7659 3.31338 20.2485 3.04973C19.9975 2.92184 19.675 2.83909 19.1377 2.79519C18.5917 2.75058 17.8925 2.75 16.9 2.75H7.1C6.10753 2.75 5.40829 2.75058 4.86228 2.79519C4.32503 2.83909 4.00252 2.92184 3.75153 3.04973C3.23408 3.31338 2.81338 3.73408 2.54973 4.25153C2.42184 4.50252 2.33909 4.82503 2.29519 5.36228C2.25058 5.90829 2.25 6.60753 2.25 7.6V12.4C2.25 12.5209 2.25001 12.6375 2.2501 12.75H21.7499ZM2.27152 14.25C2.27756 14.3878 2.28529 14.5165 2.29519 14.6377C2.33909 15.175 2.42184 15.4975 2.54973 15.7485C2.81338 16.2659 3.23408 16.6866 3.75153 16.9503C4.00252 17.0782 4.32503 17.1609 4.86228 17.2048C5.40829 17.2494 6.10753 17.25 7.1 17.25H16.9C17.8925 17.25 18.5917 17.2494 19.1377 17.2048C19.675 17.1609 19.9975 17.0782 20.2485 16.9503C20.7659 16.6866 21.1866 16.2659 21.4503 15.7485C21.5782 15.4975 21.6609 15.175 21.7048 14.6377C21.7147 14.5165 21.7224 14.3878 21.7285 14.25H2.27152ZM13.25 18.75H10.75V20C10.75 20.4501 10.6419 20.875 10.4501 21.25H13.5499C13.3581 20.875 13.25 20.4501 13.25 20V18.75Z"/> </g></symbol>
+  </svg>
+  <main class="card">
+    <div class="card__text">
+      <p class="brand"><span class="brand__mark">&lt;/&gt;</span> El aula de Cato</p>
+      <h1 class="title">Clases particulares de computación <span class="accent"><span class="brace">{</span> y programación <span class="brace">}</span></span></h1>
+      <p class="lead">Para chicos, adolescentes y adultos.<br>Online, uno a uno y en vivo.</p>
+      <ul class="tiles">
+        <li><img src="../img/logos/python.svg" alt="Python"></li>
+        <li><img src="../img/logos/pseint.png" alt="PSeInt"></li>
+        <li><img src="../img/logos/html5.svg" alt="HTML"></li>
+        <li><img src="../img/logos/css3.svg" alt="CSS"></li>
+        <li><img src="../img/logos/javascript.svg" alt="JavaScript"></li>
+        <li><img src="../img/logos/sqlite.svg" alt="SQLite"></li>
+        <li><img src="../img/logos/postgresql.svg" alt="PostgreSQL"></li>
+        <li><img src="../img/logos/excel.svg" alt="Excel"></li>
+        <li><img src="../img/logos/word.svg" alt="Word"></li>
+        <li><img src="../img/logos/powerpoint.svg" alt="PowerPoint"></li>
+        <li><img src="../img/logos/sheets.svg" alt="Google Sheets"></li>
+        <li class="tile--icon"><svg aria-label="Computadora desde cero"><use href="#i-desktop"/></svg></li>
+      </ul>
+    </div>
+    <div class="photo">
+      <img src="../img/catriel.jpg" alt="Catriel Gatto">
+      <p>Catriel Gatto</p>
+    </div>
+  </main>
+</body>
+</html>
