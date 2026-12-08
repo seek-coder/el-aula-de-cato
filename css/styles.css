@@ -290,7 +290,7 @@ ul {
 }
 
 .hero__title {
-  max-width: 50rem;
+  max-width: 56rem;
   font-size: clamp(2.2rem, 5.5vw, 3.75rem);
   font-weight: 700;
   letter-spacing: -0.035em;
