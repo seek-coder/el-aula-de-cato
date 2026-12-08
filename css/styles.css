@@ -1723,6 +1723,21 @@ button.bar-row[aria-pressed="true"] {
   translate: 0 0;
 }
 
+/* ---------- Non-clickable badges and cards ----------
+   Arrow cursor instead of the text I-beam: these react on hover but are not links */
+.tools__list li,
+.pill,
+.badge,
+.soon,
+.subject-tag,
+.review__tags li,
+.benefit,
+.topic,
+.price,
+.course {
+  cursor: default;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .layout {
