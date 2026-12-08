@@ -1,5 +1,5 @@
 {
-  "reviewFormUrl": "",
+  "reviewFormUrl": "https://forms.gle/RUZmi9r3KT9jJFHBA",
   "minReviewsForSummary": 3,
   "subjects": [
     {
@@ -12,11 +12,17 @@
     },
     {
       "key": "web",
-      "label": "HTML, CSS y JavaScript"
+      "label": "HTML, CSS y JavaScript",
+      "aliases": [
+        "HTML - CSS - JS"
+      ]
     },
     {
       "key": "databases",
-      "label": "Bases de datos (SQLite y PostgreSQL)"
+      "label": "Bases de datos (SQLite y PostgreSQL)",
+      "aliases": [
+        "Bases de datos (SQLite - PostgreSQL)"
+      ]
     },
     {
       "key": "excel",

@@ -119,7 +119,7 @@ async function loadReviews() {
 function filteredReviews() {
   const { subject, level, stars, tags, sort } = state.filters;
   const result = state.reviews.filter((review) => {
-    if (subject !== "all" && review.subject !== subject) return false;
+    if (subject !== "all" && !subjectsOf(review).includes(subject)) return false;
     if (level !== "all" && review.level !== level) return false;
     if (stars !== null && review.rating !== stars) return false;
     const reviewTags = review.tags || [];
@@ -246,12 +246,13 @@ function renderSelect(label, filterKey, options) {
 }
 
 function renderFilters(visibleTotal) {
-  const presentSubjects = state.catalog.subjects.filter(({ key }) => state.reviews.some((review) => review.subject === key));
+  const presentSubjects = state.catalog.subjects.filter(({ key }) => state.reviews.some((review) => subjectsOf(review).includes(key)));
   const presentLevels = state.catalog.levels.filter(({ key }) => state.reviews.some((review) => review.level === key));
 
   return el("div", { class: "filters" }, [
     renderSelect("Tema", "subject", [{ key: "all", label: "Todos" }, ...presentSubjects]),
-    renderSelect("Nivel", "level", [{ key: "all", label: "Todos" }, ...presentLevels]),
+    // The current form has no "Nivel" question: show the filter only when there is data
+    presentLevels.length > 0 ? renderSelect("Nivel", "level", [{ key: "all", label: "Todos" }, ...presentLevels]) : null,
     renderSelect("Ordenar", "sort", SORT_OPTIONS),
     hasActiveFilters()
       ? el("button", {
@@ -269,13 +270,19 @@ function renderFilters(visibleTotal) {
   ]);
 }
 
+// Reviews list one or more topics; older data used a single "subject" key
+function subjectsOf(review) {
+  if (Array.isArray(review.subjects)) return review.subjects;
+  return review.subject ? [review.subject] : [];
+}
+
 function renderReviewCard(review) {
   const { catalog } = state;
   const date = parseLocalDate(review.date);
 
   const meta = el("div", { class: "review__meta" }, [
     el("span", { class: "review__rating" }, [starsElement(review.rating), String(review.rating)]),
-    review.subject ? el("span", { class: "subject-tag", text: labelFor(catalog.subjects, review.subject) }) : null,
+    ...subjectsOf(review).map((subject) => el("span", { class: "subject-tag", text: labelFor(catalog.subjects, subject) })),
     review.level ? el("span", { text: labelFor(catalog.levels, review.level) }) : null,
     el("time", { datetime: review.date, text: dateFormatter.format(date) }),
   ]);

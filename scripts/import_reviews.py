@@ -4,10 +4,15 @@ Only rows where the student gave consent and the teacher marked them as
 approved are published. Labels from the form are mapped to the keys defined
 in data/catalog.json, so the page and the form share one vocabulary.
 
-Form setup: "Tema", "Nivel" and "¿Hace cuánto tomás clases?" are single
-choice; each sub-rating ("Claridad", "Paciencia"...) is its own linear-scale
-question, not a grid (grids export as "Question [Option]" columns); consent
-is a single checkbox whose only option is "Sí, acepto".
+Form setup (the live form is short on purpose, so more students answer it):
+"Nombre" (short answer), "Tema que vimos juntos" (checkboxes, one or more
+topics), "Nota que le das a las clases" (1-5 rating), "Tu reseña" (paragraph)
+and "Acepto que se publique mi reseña en web" (a single checkbox whose only
+option is "Sí, acepto"). Topic options may use the catalog label or one of its
+"aliases". Optional extra questions are still read if added later: "País",
+"Nivel", "¿Qué destacarías?", "¿Hace cuánto tomás clases?" and one linear-scale
+question per sub-rating ("Claridad", "Paciencia"...), not a grid (grids export
+as "Question [Option]" columns).
 
 Usage:
     python3 scripts/import_reviews.py respuestas.csv
@@ -28,15 +33,15 @@ DEFAULT_OUTPUT_PATH = PROJECT_ROOT / "data" / "reviews.json"
 
 # Column titles: must match the questions of the Google Form exactly
 COLUMN_TIMESTAMP = "Marca temporal"
-COLUMN_NAME = "Nombre o iniciales"
+COLUMN_NAME = "Nombre"
 COLUMN_COUNTRY = "País"
-COLUMN_SUBJECT = "Tema"
+COLUMN_SUBJECT = "Tema que vimos juntos"
 COLUMN_LEVEL = "Nivel"
-COLUMN_RATING = "Puntaje general"
+COLUMN_RATING = "Nota que le das a las clases"
 COLUMN_TAGS = "¿Qué destacarías?"
 COLUMN_TEXT = "Tu reseña"
 COLUMN_DURATION = "¿Hace cuánto tomás clases?"
-COLUMN_CONSENT = "Acepto que se publique mi reseña"
+COLUMN_CONSENT = "Acepto que se publique mi reseña en web"
 # Columns the teacher adds by hand in the responses sheet
 COLUMN_APPROVED = "Aprobada"
 COLUMN_REPLY = "Respuesta"
@@ -53,7 +58,9 @@ REQUIRED_COLUMNS = (
     COLUMN_CONSENT,
     COLUMN_APPROVED,
 )
-TAG_SEPARATOR = ", "
+# Google Forms joins the ticked options of a checkbox question with ", ".
+# Form options must therefore never contain ", " themselves.
+CHECKBOX_SEPARATOR = ", "
 MIN_RATING = 1
 MAX_RATING = 5
 TIMESTAMP_FORMATS = ("%d/%m/%Y %H:%M:%S", "%d/%m/%Y %H:%M", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d")
@@ -70,8 +77,12 @@ def load_catalog(path: Path) -> dict:
 
 
 def build_label_map(entries: list[dict]) -> dict[str, str]:
-    """Map lowercase labels to catalog keys."""
-    return {entry["label"].strip().lower(): entry["key"] for entry in entries}
+    """Map lowercase labels, and any aliases used by the form, to catalog keys."""
+    label_map = {}
+    for entry in entries:
+        for label in (entry["label"], *entry.get("aliases", [])):
+            label_map[label.strip().lower()] = entry["key"]
+    return label_map
 
 
 def parse_rating(raw_value: str, column: str) -> int:
@@ -123,6 +134,16 @@ def map_label(raw_value: str, label_map: dict[str, str], column: str) -> str:
     return key
 
 
+def map_checkbox_labels(raw_value: str, label_map: dict[str, str], column: str) -> list[str]:
+    """Translate the ticked options of a checkbox question into catalog keys.
+
+    Raises:
+        ReviewError: If any option is not defined in catalog.json.
+    """
+    keys = [map_label(option, label_map, column) for option in raw_value.split(CHECKBOX_SEPARATOR)]
+    return list(dict.fromkeys(keys))  # drop duplicates, keep order
+
+
 def is_approved(row: dict[str, str]) -> bool:
     """A row is published only with the student's consent and the teacher's approval."""
     approved = (row.get(COLUMN_APPROVED) or "").strip().lower() in APPROVED_VALUES
@@ -153,7 +174,9 @@ def row_to_review(row: dict[str, str], catalog: dict) -> dict:
         "date": parse_date(timestamp),
         "rating": parse_rating(required(row, COLUMN_RATING), COLUMN_RATING),
         "text": required(row, COLUMN_TEXT),
-        "subject": map_label(required(row, COLUMN_SUBJECT), build_label_map(catalog["subjects"]), COLUMN_SUBJECT),
+        "subjects": map_checkbox_labels(
+            required(row, COLUMN_SUBJECT), build_label_map(catalog["subjects"]), COLUMN_SUBJECT
+        ),
     }
 
     level = (row.get(COLUMN_LEVEL) or "").strip()
@@ -171,7 +194,7 @@ def row_to_review(row: dict[str, str], catalog: dict) -> dict:
     raw_tags = (row.get(COLUMN_TAGS) or "").strip()
     if raw_tags:
         tag_map = build_label_map(catalog["tags"])
-        review["tags"] = [map_label(tag, tag_map, COLUMN_TAGS) for tag in raw_tags.split(TAG_SEPARATOR)]
+        review["tags"] = map_checkbox_labels(raw_tags, tag_map, COLUMN_TAGS)
 
     optional_fields = {"country": COLUMN_COUNTRY, "duration": COLUMN_DURATION, "reply": COLUMN_REPLY}
     for field, column in optional_fields.items():
