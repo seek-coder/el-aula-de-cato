@@ -1467,8 +1467,31 @@ button.bar-row[aria-pressed="true"] {
   font-weight: 500;
 }
 
+.review__subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+
+/* Same look as the profile quote, so both quotes on the page match */
 .review__text {
-  color: var(--text-2);
+  margin: 0;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--purple);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--surface);
+  color: var(--text);
+  font-style: italic;
+  quotes: "“" "”";
+}
+
+.review__text p::before {
+  content: open-quote;
+}
+
+.review__text p::after {
+  content: close-quote;
 }
 
 .review__tags {

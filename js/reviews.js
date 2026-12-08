@@ -282,10 +282,15 @@ function renderReviewCard(review) {
 
   const meta = el("div", { class: "review__meta" }, [
     el("span", { class: "review__rating" }, [starsElement(review.rating), String(review.rating)]),
-    ...subjectsOf(review).map((subject) => el("span", { class: "subject-tag", text: labelFor(catalog.subjects, subject) })),
-    review.level ? el("span", { text: labelFor(catalog.levels, review.level) }) : null,
     el("time", { datetime: review.date, text: dateFormatter.format(date) }),
+    review.level ? el("span", { text: labelFor(catalog.levels, review.level) }) : null,
   ]);
+
+  const subjects = subjectsOf(review);
+  const subjectTags = subjects.length > 0
+    ? el("div", { class: "review__subjects" }, subjects.map((subject) =>
+        el("span", { class: "subject-tag", text: labelFor(catalog.subjects, subject) })))
+    : null;
 
   const tags = (review.tags || []).length > 0
     ? el("ul", { class: "review__tags" }, review.tags.map((tag) => el("li", { text: labelFor(catalog.tags, tag) })))
@@ -307,7 +312,9 @@ function renderReviewCard(review) {
       ]),
     ]),
     meta,
-    el("p", { class: "review__text", text: review.text }),
+    subjectTags,
+    // Quote marks come from CSS so the student's text stays exactly as submitted
+    el("blockquote", { class: "review__text" }, el("p", { text: review.text })),
     review.duration ? el("p", { class: "review__country", text: `Tomando clases: ${review.duration}` }) : null,
     tags,
     reply,
