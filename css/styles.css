@@ -1001,6 +1001,23 @@ ul {
   color: var(--text-3);
 }
 
+.profile__linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  color: var(--blue);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.profile__linkedin .icon {
+  /* LinkedIn's brand blue, so the logo is recognized at a glance */
+  color: #0a66c2;
+  background: #fff;
+  border-radius: 3px;
+}
+
 .profile__rating {
   color: var(--text-2);
   font-weight: 500;
