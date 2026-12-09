@@ -122,9 +122,9 @@ body::after {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 3.2rem;
-  height: 3.2rem;
-  padding: 0.55rem;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0.75rem;
   border: 1px solid var(--border);
   border-radius: 0.9rem;
   background: var(--surface);
@@ -199,15 +199,6 @@ body::after {
   justify-content: space-between;
 }
 
-.pill {
-  padding: 0.5rem 1.1rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--text-2);
-  font-size: 1rem;
-  font-weight: 500;
-}
 
 .teacher {
   display: flex;
@@ -228,53 +219,22 @@ body::after {
   font-weight: 700;
 }
 
-.teacher__role {
-  color: var(--text-3);
-  font-size: 1.15rem;
-}
 
 .flyer .title {
-  font-size: 4.6rem;
+  font-size: 5.6rem;
 }
 
 .lead {
-  margin-top: 1.2rem;
+  margin-top: 1.4rem;
   color: var(--text-2);
-  font-size: 1.5rem;
+  font-size: 1.8rem;
   line-height: 1.4;
 }
 
-.benefits {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-  list-style: none;
-}
 
-.benefits li {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.7rem 1.1rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 1.15rem;
-  font-weight: 500;
-}
 
-.benefits svg {
-  width: 1.4rem;
-  height: 1.4rem;
-}
 
-.benefit--orange { color: var(--orange); }
-.benefit--purple { color: var(--purple); }
-.benefit--blue { color: var(--blue); }
 
-.benefits span {
-  color: var(--text);
-}
 
 .cta {
   display: flex;
@@ -288,8 +248,8 @@ body::after {
 
 .cta__qr {
   flex-shrink: 0;
-  width: 13rem;
-  height: 13rem;
+  width: 15rem;
+  height: 15rem;
   padding: 0.9rem;
   border-radius: 1.1rem;
   background: #fff;
@@ -302,29 +262,23 @@ body::after {
 }
 
 .cta__title {
-  font-size: 2.3rem;
+  font-size: 2.4rem;
+  white-space: nowrap;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
-.cta__url {
-  margin-top: 0.6rem;
-  color: var(--blue);
-  font-size: 1.25rem;
-  font-weight: 600;
-  word-break: break-all;
-}
 
 .cta__wa {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  margin-top: 1.3rem;
-  padding: 0.7rem 1.2rem;
+  margin-top: 1.5rem;
+  padding: 0.8rem 1.4rem;
   border-radius: 999px;
   background: var(--wa-green);
   color: #fff;
-  font-size: 1.3rem;
+  font-size: 1.6rem;
   font-weight: 700;
 }
 
@@ -338,57 +292,40 @@ body::after {
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg">
     <!-- Icons: Reicon (MIT) https://reicon.dev, copied from index.html -->
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><g fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></g></symbol>
-    <symbol id="i-record" viewBox="0 0 24 24"><g fill="currentColor"> <path fill-rule="evenodd" clip-rule="evenodd" d="M13.2609 13.75C12.9375 13.2449 12.75 12.6443 12.75 12C12.75 10.2051 14.2051 8.75 16 8.75C17.7949 8.75 19.25 10.2051 19.25 12C19.25 13.7949 17.7949 15.25 16 15.25H8C6.20507 15.25 4.75 13.7949 4.75 12C4.75 10.2051 6.20507 8.75 8 8.75C9.79493 8.75 11.25 10.2051 11.25 12C11.25 12.6443 11.0625 13.2449 10.7391 13.75H13.2609ZM14.25 12C14.25 11.0335 15.0335 10.25 16 10.25C16.9665 10.25 17.75 11.0335 17.75 12C17.75 12.9665 16.9665 13.75 16 13.75C15.0335 13.75 14.25 12.9665 14.25 12ZM8 13.75C8.9665 13.75 9.75 12.9665 9.75 12C9.75 11.0335 8.9665 10.25 8 10.25C7.0335 10.25 6.25 11.0335 6.25 12C6.25 12.9665 7.0335 13.75 8 13.75Z"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M12 1.25C6.06294 1.25 1.25 6.06294 1.25 12C1.25 17.9371 6.06294 22.75 12 22.75C17.9371 22.75 22.75 17.9371 22.75 12C22.75 6.06294 17.9371 1.25 12 1.25ZM2.75 12C2.75 6.89137 6.89137 2.75 12 2.75C17.1086 2.75 21.25 6.89137 21.25 12C21.25 17.1086 17.1086 21.25 12 21.25C6.89137 21.25 2.75 17.1086 2.75 12Z"/> </g></symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24"><line x1="7.6666" y1="3.6667" x2="7.6666" y2="1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/> <line x1="16.3333" y1="3.6667" x2="16.3333" y2="1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/> <rect x="3" y="3.6667" width="18" height="16.6666" rx="2.6667" ry="2.6667" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/> <line x1="3" y1="8.3333" x2="20.9999" y2="8.3333" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/> <path d="M 12 11 c -0.7347 0 -1.3333 0.5987 -1.3333 1.3333 s 0.5987 1.3333 1.3333 1.3333 1.3333 -0.5987 1.3333 -1.3333 -0.5987 -1.3333 -1.3333 -1.3333 Z" fill="currentColor"/> <path d="M 16.6666 13.6666 c 0.7347 0 1.3333 -0.5987 1.3333 -1.3333 s -0.5987 -1.3333 -1.3333 -1.3333 -1.3333 0.5987 -1.3333 1.3333 0.5987 1.3333 1.3333 1.3333 Z" fill="currentColor"/> <path d="M 12 15 c -0.7347 0 -1.3333 0.5987 -1.3333 1.3333 s 0.5987 1.3333 1.3333 1.3333 1.3333 -0.5987 1.3333 -1.3333 -0.5987 -1.3333 -1.3333 -1.3333 Z" fill="currentColor"/> <path d="M 7.3333 15 c -0.7347 0 -1.3333 0.5987 -1.3333 1.3333 s 0.5987 1.3333 1.3333 1.3333 1.3333 -0.5987 1.3333 -1.3333 -0.5987 -1.3333 -1.3333 -1.3333 Z" fill="currentColor"/> <path d="M 16.6666 15 c -0.7347 0 -1.3333 0.5987 -1.3333 1.3333 s 0.5987 1.3333 1.3333 1.3333 1.3333 -0.5987 1.3333 -1.3333 -0.5987 -1.3333 -1.3333 -1.3333 Z" fill="currentColor"/></symbol>
-    <symbol id="i-graduation" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"> <path d="M 12.6106 3.148 L 21.0533 7.4946 C 21.8706 7.916 21.8706 9.084 21.0533 9.5053 L 12.6106 13.852 C 12.2266 14.0493 11.772 14.0493 11.3893 13.852 L 2.9466 9.5053 C 2.1293 9.084 2.1293 7.916 2.9466 7.4946 L 11.3893 3.148 C 11.7733 2.9507 12.228 2.9507 12.6106 3.148 Z"/> <path d="M 21.6666 8.5 C 21.4386 9.4866 21.2426 10.796 21.2919 12.3333 C 21.3279 13.4453 21.4839 14.416 21.6666 15.208"/> <path d="M 5.6667 15.4046 V 18.6666 C 5.6667 20.1386 8.5026 21.3333 12 21.3333 C 15.4973 21.3333 18.3333 20.1386 18.3333 18.6666 V 15.4046"/> </g></symbol>
     <symbol id="i-desktop" viewBox="0 0 24 24"><g fill="currentColor"> <path fill-rule="evenodd" clip-rule="evenodd" d="M16.9326 1.25H7.06739C6.11495 1.24999 5.35439 1.24999 4.74013 1.30018C4.11012 1.35165 3.56824 1.45963 3.07054 1.71322C2.27085 2.12068 1.62068 2.77085 1.21322 3.57054C0.959634 4.06824 0.85165 4.61012 0.800176 5.24013C0.749989 5.85439 0.749994 6.61494 0.75 7.56738V12.4326C0.749998 12.7937 0.749995 13.1272 0.752728 13.4356C0.750922 13.4568 0.75 13.4783 0.75 13.5C0.75 13.5271 0.751439 13.5539 0.754243 13.5803C0.759669 14.0248 0.772028 14.4154 0.800176 14.7599C0.85165 15.3899 0.959634 15.9318 1.21322 16.4295C1.62068 17.2291 2.27085 17.8793 3.07054 18.2868C3.56824 18.5404 4.11012 18.6483 4.74013 18.6998C5.35438 18.75 6.1149 18.75 7.0673 18.75H9.25V20C9.25 20.6904 8.69036 21.25 8 21.25H7.5C7.08579 21.25 6.75 21.5858 6.75 22C6.75 22.4142 7.08579 22.75 7.5 22.75H16.5C16.9142 22.75 17.25 22.4142 17.25 22C17.25 21.5858 16.9142 21.25 16.5 21.25H16C15.3096 21.25 14.75 20.6904 14.75 20V18.75H16.9326C17.885 18.75 18.6456 18.75 19.2599 18.6998C19.8899 18.6483 20.4318 18.5404 20.9295 18.2868C21.7291 17.8793 22.3793 17.2291 22.7868 16.4295C23.0404 15.9318 23.1483 15.3899 23.1998 14.7599C23.228 14.4154 23.2403 14.0248 23.2458 13.5803C23.2486 13.5539 23.25 13.5271 23.25 13.5C23.25 13.4783 23.2491 13.4568 23.2473 13.4356C23.25 13.1272 23.25 12.7937 23.25 12.4327V7.56737C23.25 6.61496 23.25 5.85438 23.1998 5.24013C23.1483 4.61012 23.0404 4.06824 22.7868 3.57054C22.3793 2.77085 21.7291 2.12068 20.9295 1.71322C20.4318 1.45963 19.8899 1.35165 19.2599 1.30018C18.6456 1.24999 17.8851 1.24999 16.9326 1.25ZM21.7499 12.75C21.75 12.6375 21.75 12.5209 21.75 12.4V7.6C21.75 6.60753 21.7494 5.90829 21.7048 5.36228C21.6609 4.82503 21.5782 4.50252 21.4503 4.25153C21.1866 3.73408 20.7659 3.31338 20.2485 3.04973C19.9975 2.92184 19.675 2.83909 19.1377 2.79519C18.5917 2.75058 17.8925 2.75 16.9 2.75H7.1C6.10753 2.75 5.40829 2.75058 4.86228 2.79519C4.32503 2.83909 4.00252 2.92184 3.75153 3.04973C3.23408 3.31338 2.81338 3.73408 2.54973 4.25153C2.42184 4.50252 2.33909 4.82503 2.29519 5.36228C2.25058 5.90829 2.25 6.60753 2.25 7.6V12.4C2.25 12.5209 2.25001 12.6375 2.2501 12.75H21.7499ZM2.27152 14.25C2.27756 14.3878 2.28529 14.5165 2.29519 14.6377C2.33909 15.175 2.42184 15.4975 2.54973 15.7485C2.81338 16.2659 3.23408 16.6866 3.75153 16.9503C4.00252 17.0782 4.32503 17.1609 4.86228 17.2048C5.40829 17.2494 6.10753 17.25 7.1 17.25H16.9C17.8925 17.25 18.5917 17.2494 19.1377 17.2048C19.675 17.1609 19.9975 17.0782 20.2485 16.9503C20.7659 16.6866 21.1866 16.2659 21.4503 15.7485C21.5782 15.4975 21.6609 15.175 21.7048 14.6377C21.7147 14.5165 21.7224 14.3878 21.7285 14.25H2.27152ZM13.25 18.75H10.75V20C10.75 20.4501 10.6419 20.875 10.4501 21.25H13.5499C13.3581 20.875 13.25 20.4501 13.25 20V18.75Z"/> </g></symbol>
   </svg>
 
   <main class="flyer">
     <div class="top">
       <p class="brand"><span class="brand__mark">&lt;/&gt;</span> El aula de Cato</p>
-      <p class="pill">Clases online en vivo · uno a uno</p>
     </div>
 
     <div class="teacher">
       <img src="../img/catriel.jpg" alt="Catriel Gatto">
       <div>
         <p class="teacher__name">Catriel Gatto</p>
-        <p class="teacher__role">Profe de computación y programación</p>
       </div>
     </div>
 
     <div>
-      <h1 class="title">Clases particulares de computación <span class="accent"><span class="brace">{</span> y programación <span class="brace">}</span></span></h1>
-      <p class="lead">Para chicos, adolescentes y adultos.<br>Uno a uno, en vivo y a su ritmo.</p>
+      <h1 class="title">Clases de computación <span class="accent"><span class="brace">{</span> y programación <span class="brace">}</span></span></h1>
+      <p class="lead">Online, uno a uno y en vivo. Todas las edades.</p>
     </div>
 
     <ul class="tiles">
         <li><img src="../img/logos/python.svg" alt="Python"></li>
-        <li><img src="../img/logos/pseint.png" alt="PSeInt"></li>
         <li><img src="../img/logos/html5.svg" alt="HTML"></li>
-        <li><img src="../img/logos/css3.svg" alt="CSS"></li>
         <li><img src="../img/logos/javascript.svg" alt="JavaScript"></li>
-        <li><img src="../img/logos/sqlite.svg" alt="SQLite"></li>
         <li><img src="../img/logos/postgresql.svg" alt="PostgreSQL"></li>
         <li><img src="../img/logos/excel.svg" alt="Excel"></li>
-        <li><img src="../img/logos/word.svg" alt="Word"></li>
-        <li><img src="../img/logos/powerpoint.svg" alt="PowerPoint"></li>
-        <li><img src="../img/logos/sheets.svg" alt="Google Sheets"></li>
         <li class="tile--icon"><svg aria-label="Computadora desde cero"><use href="#i-desktop"/></svg></li>
     </ul>
 
-    <ul class="benefits">
-      <li class="benefit--orange"><svg aria-hidden="true"><use href="#i-record"/></svg><span>Clases grabadas</span></li>
-      <li class="benefit--purple"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span>Horarios flexibles</span></li>
-      <li class="benefit--blue"><svg aria-hidden="true"><use href="#i-graduation"/></svg><span>Desde cero, a tu ritmo</span></li>
-    </ul>
 
     <div class="cta">
       <div class="cta__qr"><img src="qr.svg" alt="Código QR a la página"></div>
       <div>
         <p class="cta__title">Escaneá y conocé más</p>
-        <p class="cta__url">seek-coder.github.io/el-aula-de-cato</p>
         <p class="cta__wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>11 2534-5016</p>
       </div>
     </div>
