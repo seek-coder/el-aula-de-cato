@@ -1,5 +1,27 @@
 [
   {
+    "id": "cfcc7d1ebf",
+    "name": "Carmela",
+    "date": "2026-12-09",
+    "rating": 5,
+    "text": "Explica muy bien, es claro, da ejemplos, y tiene toda la paciencia necesaria para cuando te sentís realmente trabado, sus clases me re ayudaron",
+    "subjects": [
+      "pseint"
+    ]
+  },
+  {
+    "id": "d7fde1ad88",
+    "name": "Nacho",
+    "date": "2026-12-09",
+    "rating": 5,
+    "text": "muy buena",
+    "subjects": [
+      "python",
+      "pseint",
+      "web"
+    ]
+  },
+  {
     "id": "d220213413",
     "name": "Ramón",
     "date": "2026-12-08",
