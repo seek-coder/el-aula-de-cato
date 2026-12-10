@@ -1394,6 +1394,11 @@ button.bar-row[aria-pressed="true"] {
   margin-bottom: 1rem;
 }
 
+/* Without tag chips in between, the filters would touch the summary card */
+.reviews-summary + .filters {
+  margin-top: 1.5rem;
+}
+
 .filters label {
   display: inline-flex;
   align-items: center;
